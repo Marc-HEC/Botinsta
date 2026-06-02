@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Secrets et environnement
+.env
+.env.local
+
+# Logs et donnees persistees (session, quotas, memoire)
+logs/
+*.log
+
+# Donnees navigateur Puppeteer
+.puppeteer-cache/
+user-data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editeurs
+.vscode/
+.idea/

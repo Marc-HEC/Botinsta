@@ -1,0 +1,36 @@
+# ============================================================================
+#  Alternative a pm2 : service systemd natif.
+#  (pm2 startup genere deja un service systemd ; ce fichier est un fallback
+#   si tu preferes gerer le bot directement avec systemd.)
+#
+#  Installation :
+#    1) Edite les champs User, WorkingDirectory et ExecStart ci-dessous.
+#    2) sudo cp deploy/insta-bot.service /etc/systemd/system/insta-bot.service
+#    3) sudo systemctl daemon-reload
+#    4) sudo systemctl enable insta-bot
+#    5) sudo systemctl start insta-bot
+#    6) sudo systemctl status insta-bot
+#    Logs :  journalctl -u insta-bot -f
+# ============================================================================
+[Unit]
+Description=Bot Instagram (Puppeteer)
+After=network.target
+
+[Service]
+Type=simple
+# Remplace "ubuntu" par ton utilisateur Linux
+User=ubuntu
+# Chemin absolu vers le projet sur le VPS
+WorkingDirectory=/home/ubuntu/botInsta
+# Mode headful via VNC : decommente la ligne Environment ci-dessous
+# Environment=DISPLAY=:1
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/index.js --loop
+Restart=on-failure
+RestartSec=30
+# Redirige les logs vers journald
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
